@@ -2,7 +2,7 @@
 
 ## Upstream URL
 
-https://github.com/apple-oss-distributions/python/tree/python-136.120.2
+https://github.com/apple-oss-distributions/python/tree/python-184
 
 ## Updating Source
 
