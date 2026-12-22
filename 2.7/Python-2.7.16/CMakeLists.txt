@@ -182,7 +182,7 @@ set(python_sources
 set_source_files_properties(Modules/main.c PROPERTIES COMPILE_FLAGS " -DOPEN_SOURCE")
 
 set(DYLIB_COMPAT_VERSION "2.7.0")
-set(DYLIB_CURRENT_VERSION "2.7.16")
+set(DYLIB_CURRENT_VERSION "2.7.18")
 add_framework(Python
 	FAT
 	CURRENT_VERSION
