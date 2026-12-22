@@ -8,6 +8,7 @@ extern void PyWinFreeze_ExeInit(void);
 extern void PyWinFreeze_ExeTerm(void);
 extern int PyInitFrozenExtensions(void);
 #endif
+extern void Py_InitializeWithoutMetrics(void);
 
 /* Main program */
 
@@ -37,7 +38,7 @@ Py_FrozenMain(int argc, char **argv)
 #endif /* MS_WINDOWS */
     if (argc >= 1)
         Py_SetProgramName(argv[0]);
-    Py_Initialize();
+    Py_InitializeWithoutMetrics();
 #ifdef MS_WINDOWS
     PyWinFreeze_ExeInit();
 #endif

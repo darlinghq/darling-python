@@ -1,5 +1,7 @@
 #include <Python.h>
 
+extern void Py_InitializeWithoutMetrics(void);
+
 int
 main(int argc, char *argv[])
 {
@@ -12,7 +14,7 @@ main(int argc, char *argv[])
         return 1;
     }
 
-    Py_Initialize();
+    Py_InitializeWithoutMetrics();
     pName = PyString_FromString(argv[1]);
     /* Error checking of pName left out */
 
