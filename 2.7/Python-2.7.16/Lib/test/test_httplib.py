@@ -400,7 +400,7 @@ class HttpMethodTests(TestCase):
         )
 
         for method in methods:
-            with self.assertRaisesRegex(
+            with self.assertRaisesRegexp(
                     ValueError, "method can't contain control characters"):
                 conn = httplib.HTTPConnection('example.com')
                 conn.sock = FakeSocket(None)
@@ -1033,7 +1033,7 @@ class TunnelTests(TestCase):
 def test_main(verbose=None):
     test_support.run_unittest(HeaderTests, OfflineTest, BasicTest, TimeoutTest,
                               HTTPTest, HTTPSTest, SourceAddressTest,
-                              TunnelTests)
+                              TunnelTests, HttpMethodTests)
 
 if __name__ == '__main__':
     test_main()
