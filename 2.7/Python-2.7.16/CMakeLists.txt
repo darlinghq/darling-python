@@ -407,7 +407,6 @@ pymodule(_ctypes
 	Modules/_ctypes/callproc.c
 	Modules/_ctypes/cfield.c
 	Modules/_ctypes/_ctypes.c
-	Modules/_ctypes/malloc_closure.c
 	Modules/_ctypes/stgdict.c
 	Modules/_ctypes/darwin/dlfcn_simple.c
 )
