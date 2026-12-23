@@ -416,6 +416,11 @@ pymodule(_ctypes_test
 	Modules/_ctypes/_ctypes_test.c
 )
 
+pymodule(_curses
+	Modules/_cursesmodule.c
+)
+target_link_libraries(py27__curses ncurses)
+
 pymodule(_curses_panel
 	Modules/_curses_panel.c
 )
@@ -491,7 +496,7 @@ pymodule(_testcapi
 	Modules/_testcapimodule.c
 )
 
-pymodule(_sqlite
+pymodule(_sqlite3
 	Modules/_sqlite/cache.c
 	Modules/_sqlite/connection.c
 	Modules/_sqlite/cursor.c
@@ -502,8 +507,8 @@ pymodule(_sqlite
 	Modules/_sqlite/statement.c
 	Modules/_sqlite/util.c
 )
-target_link_libraries(py27__sqlite sqlite3)
-target_compile_definitions(py27__sqlite PRIVATE -DMODULE_NAME="sqlite3")
+target_link_libraries(py27__sqlite3 sqlite3)
+target_compile_definitions(py27__sqlite3 PRIVATE -DMODULE_NAME="sqlite3")
 
 pymodule(_scproxy
 	Mac/Modules/_scproxy.c
