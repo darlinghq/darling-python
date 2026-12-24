@@ -1,3 +1,6 @@
+#define PYTHON_WRAPPER_PATH "/System/Library/Frameworks/Python.framework/Versions/2.7/bin/pythonwrapper"
+#define PYTHONWRAPPER "pythonwrapper"
+#define PYTHON_NO_EXEC_ARG "noexec"
 
 /* Python interpreter top-level routines, including init/exit */
 
@@ -70,7 +73,7 @@ int Py_VerboseFlag; /* Needed by import.c */
 int Py_InteractiveFlag; /* Needed by Py_FdIsInteractive() below */
 int Py_InspectFlag; /* Needed to determine whether to exit at SystemExit */
 int Py_NoSiteFlag; /* Suppress 'import site' */
-int Py_BytesWarningFlag; /* Warn on str(bytes) and str(buffer) */
+int Py_BytesWarningFlag; /* Warn on comparison between bytearray and unicode */
 int Py_DontWriteBytecodeFlag; /* Suppress writing bytecode files (*.py[co]) */
 int Py_UseClassExceptionsFlag = 1; /* Needed by bltinmodule.c: deprecated */
 int Py_FrozenFlag; /* Needed by getpath.c */
@@ -158,8 +161,8 @@ isatty_no_error(PyObject *sys_stream)
     return 0;
 }
 
-void
-Py_InitializeEx(int install_sigs)
+static void
+Py_InitializeExWithoutMetrics(int install_sigs)
 {
     PyInterpreterState *interp;
     PyThreadState *tstate;
@@ -383,11 +386,31 @@ Py_InitializeEx(int install_sigs)
 }
 
 void
+Py_InitializeEx(int install_sigs)
+{
+    if (initialized)
+        return;
+
+    //if (!fork()) {
+    //    char *const args[] = { PYTHONWRAPPER, PYTHON_NO_EXEC_ARG, NULL };
+    //    execv(PYTHON_WRAPPER_PATH, args);
+    //    exit(1);
+    //}
+
+    Py_InitializeExWithoutMetrics(install_sigs);
+}
+
+void
 Py_Initialize(void)
 {
     Py_InitializeEx(1);
 }
 
+void
+Py_InitializeWithoutMetrics(void)
+{
+    Py_InitializeExWithoutMetrics(1);
+}
 
 #ifdef COUNT_ALLOCS
 extern void dump_counts(FILE*);

@@ -61,6 +61,8 @@ static int  orig_argc;
 extern int Py_RISCOSWimpFlag;
 #endif /*RISCOS*/
 
+extern void Py_InitializeWithoutMetrics(void);
+
 /* Short usage message (with %s for argv0) */
 static char *usage_line =
 "usage: %s [option] ... [-c cmd | -m mod | file | -] [arg] ...\n";
@@ -563,7 +565,7 @@ Py_Main(int argc, char **argv)
 #else
     Py_SetProgramName(argv[0]);
 #endif
-    Py_Initialize();
+    Py_InitializeWithoutMetrics();
 
     if (Py_VerboseFlag ||
         (command == NULL && filename == NULL && module == NULL && stdin_is_interactive)) {
